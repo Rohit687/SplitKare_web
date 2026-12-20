@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogExplorer from '../../components/BlogExplorer.jsx';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .map((post) => ({
+    slug: post.id,
+    title: post.data.title,
+    description: post.data.description,
+    category: post.data.category,
+    tags: post.data.tags,
+    readTime: post.data.readTime,
+    date: post.data.pubDate.toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }),
+  }));
+---
+
+<BaseLayout title="Blog" description="Fifty practical guides on splitting rent, trips, household bills, and shared expenses with Splitkare.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Blog</span>
+      <h1>Guides for fair shared money.</h1>
+      <p class="lead">Search 50 articles on roommates, travel groups, couples, UPI settlements, and recurring bills.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <BlogExplorer client:load posts={posts} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const related = (await getCollection('blog'))
+  .filter((item) => item.id !== post.id && item.data.category === post.data.category)
+  .slice(0, 3);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <section class="page-hero">
+    <article class="container article">
+      <span class="chip">{post.data.category}</span>
+      <h1>{post.data.title}</h1>
+      <p class="article-meta">
+        {post.data.pubDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+        · {post.data.readTime}
+      </p>
+      <p class="lead">{post.data.description}</p>
+      <Content />
+      <div class="cta-band">
+        <h2>Track this in Splitkare</h2>
+        <p>Create a group, log the next shared bill, and settle up when the balance is clear.</p>
+        <a class="btn btn-secondary" href="/download">Get the app</a>
+      </div>
+      {related.length > 0 && (
+        <div style="margin-top: 40px;">
+          <h2>Related guides</h2>
+          <div class="blog-grid">
+            {related.map((item) => (
+              <a class="blog-card" href={`/blog/${item.id}`}>
+                <h3>{item.data.title}</h3>
+                <p class="muted">{item.data.description}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </article>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqList from '../components/FaqList.jsx';
+import { faqs } from '../data/site';
+---
+
+<BaseLayout title="FAQ" description="Answers to common questions about Splitkare, splits, settlements, and recurring bills.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">FAQ</span>
+      <h1>Questions people ask before they start a group.</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <FaqList client:load items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

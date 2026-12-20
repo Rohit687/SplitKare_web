@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const steps = [
+  { title: 'Create a group', text: 'Start a rent, trip, office, birthday, or friends group and add the people who share costs.' },
+  { title: 'Add the expense', text: 'Enter the amount, who paid, the category, notes, and a receipt if you have one.' },
+  { title: 'Choose the split', text: 'Use equal shares for most bills, or switch to exact, percent, or shares when the cost is uneven.' },
+  { title: 'Watch the balance', text: 'Splitkare keeps a running total of who owes whom across friends and groups.' },
+  { title: 'Settle up', text: 'Record cash, UPI, or a bank transfer. The payment clears the balance without creating a new expense.' },
+];
+---
+
+<BaseLayout title="How it works" description="Learn the five steps Splitkare uses to track shared expenses and settle balances.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">How it works</span>
+      <h1>Five steps from a shared bill to a zero balance.</h1>
+      <p class="lead">The habit is simple: log it when it happens, agree the split once, and settle on a fixed day.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container steps">
+      {steps.map((step, index) => (
+        <article class="card step">
+          <div class="step-num">{index + 1}</div>
+          <div>
+            <h3>{step.title}</h3>
+            <p class="muted">{step.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

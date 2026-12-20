@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { features, site } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Shared expenses, kept fair</span>
+        <h1>Split bills with friends without the spreadsheet.</h1>
+        <p class="lead">{site.description}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/download">Get Splitkare</a>
+          <a class="btn btn-secondary" href="/how-it-works">See how it works</a>
+        </div>
+      </div>
+      <div class="phone-card">
+        <p class="muted">Goa trip · live balances</p>
+        <div class="balance-row"><span>Aisha paid the villa</span><strong class="amount-pos">gets ₹4,200</strong></div>
+        <div class="balance-row"><span>Rohit owes for dinner</span><strong class="amount-neg">₹860</strong></div>
+        <div class="balance-row"><span>Meera settled on UPI</span><strong>cleared</strong></div>
+        <div class="balance-row"><span>Group total</span><strong>₹18,640</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Built for the groups you actually share money with</h2>
+      <p class="lead">Rent flats, weekend trips, office lunches, birthdays, and household bills all live in one ledger.</p>
+      <div class="card-grid" style="margin-top: 24px;">
+        {features.slice(0, 6).map((feature) => (
+          <article class="card">
+            <h3>{feature.title}</h3>
+            <p class="muted">{feature.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split-grid">
+      <div>
+        <h2>Fair splits, then a clean settle-up</h2>
+        <p class="muted">Log the expense when it happens. Choose equal, exact, percent, or shares. Record the UPI or cash payment when someone pays you back.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/features">Explore features</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat-row"><span>Equal split</span><strong>Rent, Wi-Fi, maid</strong></div>
+        <div class="stat-row"><span>Shares</span><strong>Bigger room pays more</strong></div>
+        <div class="stat-row"><span>Exact amounts</span><strong>Itemized dinners</strong></div>
+        <div class="stat-row"><span>Percent</span><strong>Income-based homes</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Guides for real shared-money questions</h2>
+      <p class="lead">Fifty practical articles on roommates, trips, couples, UPI settlements, and recurring bills.</p>
+      <div class="blog-grid" style="margin-top: 24px;">
+        {posts.map((post) => (
+          <a class="blog-card" href={`/blog/${post.id}`}>
+            <span class="chip">{post.data.category}</span>
+            <h3>{post.data.title}</h3>
+            <p class="muted">{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+      <div class="cta-band">
+        <h2>Start the group before the next bill arrives.</h2>
+        <p>Create a flat, trip, or friends group, add the first expense, and keep every balance visible.</p>
+        <a class="btn btn-secondary" href="/download">Download Splitkare</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
