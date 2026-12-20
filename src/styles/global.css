@@ -405,6 +405,12 @@ select {
   color: var(--muted);
 }
 
+.coming-soon-card img {
+  width: 96px;
+  border-radius: 24px;
+  margin-bottom: 16px;
+}
+
 @media (max-width: 900px) {
   .hero-grid,
   .split-grid,
