@@ -4,27 +4,27 @@ export default function FaqList({ items }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <div className="steps">
+    <div className="faq-list">
       {items.map((item, index) => {
         const open = openIndex === index;
+        const panelId = `faq-panel-${index}`;
         return (
-          <div className="faq-item" key={item.q}>
+          <div className={`faq-item${open ? ' open' : ''}`} key={item.q}>
             <button
+              className="faq-trigger"
               type="button"
+              aria-expanded={open}
+              aria-controls={panelId}
               onClick={() => setOpenIndex(open ? -1 : index)}
-              style={{
-                all: 'unset',
-                cursor: 'pointer',
-                display: 'flex',
-                justifyContent: 'space-between',
-                width: '100%',
-                fontWeight: 800,
-              }}
             >
               <span>{item.q}</span>
-              <span>{open ? '–' : '+'}</span>
+              <span className="faq-icon" aria-hidden="true">+</span>
             </button>
-            {open ? <p className="muted">{item.a}</p> : null}
+            <div className="faq-panel" id={panelId} role="region" aria-hidden={!open} inert={!open ? true : undefined}>
+              <div>
+                <p>{item.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}
