@@ -31,14 +31,16 @@ export default function ScrollFx() {
       const ScrollTrigger = scrollModule.ScrollTrigger;
       gsap.registerPlugin(ScrollTrigger);
 
+      const compact = window.matchMedia('(max-width: 980px)').matches;
+
       ctx = gsap.context(() => {
         gsap.utils.toArray('[data-chaos]').forEach((node, index) => {
           gsap.fromTo(
             node,
-            { y: 40 + (index % 3) * 18, rotate: (index % 2 === 0 ? -1 : 1) * (6 + index) },
+            { y: compact ? 12 : 40 + (index % 3) * 18, rotate: compact ? 0 : (index % 2 === 0 ? -1 : 1) * (6 + index) },
             {
               y: 0,
-              rotate: (index % 2 === 0 ? -1 : 1) * (2 + (index % 4)),
+              rotate: compact ? 0 : (index % 2 === 0 ? -1 : 1) * (2 + (index % 4)),
               ease: 'none',
               scrollTrigger: {
                 trigger: '[data-chaos-stage]',
@@ -53,7 +55,11 @@ export default function ScrollFx() {
         gsap.utils.toArray('[data-organize]').forEach((node, index) => {
           gsap.fromTo(
             node,
-            { x: (index % 2 === 0 ? -1 : 1) * (80 + index * 12), y: 50 + index * 8, rotate: (index - 2) * 8 },
+            {
+              x: compact ? 0 : (index % 2 === 0 ? -1 : 1) * (80 + index * 12),
+              y: compact ? 18 : 50 + index * 8,
+              rotate: compact ? 0 : (index - 2) * 8,
+            },
             {
               x: 0,
               y: 0,
