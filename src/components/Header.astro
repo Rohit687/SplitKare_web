@@ -22,9 +22,6 @@ function isActive(href) {
       <img src="/images/icon-72.png" alt="" width="36" height="36" />
       <span class="brand-mark">Split<span>kare</span></span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-      Menu
-    </button>
     <nav id="site-nav" class="nav-links" aria-label="Primary">
       {links.map((link) => (
         <a href={link.href} class={isActive(link.href) ? 'active' : undefined}>{link.label}</a>
@@ -33,6 +30,15 @@ function isActive(href) {
         <span>Download</span>
       </a>
     </nav>
+    <div class="header-tools">
+      <div class="style-switch" role="group" aria-label="Design style">
+        <button type="button" data-set-style="funky" aria-pressed="true">Funky</button>
+        <button type="button" data-set-style="standard" aria-pressed="false">Standard</button>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        Menu
+      </button>
+    </div>
   </div>
 </header>
 
@@ -64,6 +70,47 @@ function isActive(href) {
     });
   }
 
+  const STYLE_KEY = 'splitkare-style';
+
+  function readSavedStyle() {
+    try {
+      const saved = localStorage.getItem(STYLE_KEY);
+      if (saved === 'standard' || saved === 'funky') return saved;
+    } catch {}
+    return document.documentElement.dataset.style === 'standard' ? 'standard' : 'funky';
+  }
+
+  function applyStyle(style, persist = false) {
+    const next = style === 'standard' ? 'standard' : 'funky';
+    document.documentElement.dataset.style = next;
+    if (persist) {
+      try {
+        localStorage.setItem(STYLE_KEY, next);
+      } catch {}
+    }
+    document.querySelectorAll('[data-set-style]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.setStyle === next));
+    });
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.setAttribute('content', next === 'standard' ? '#f6f4ef' : '#1a2d6b');
+  }
+
+  function bindStyleSwitch() {
+    applyStyle(readSavedStyle(), false);
+    document.querySelectorAll('[data-set-style]').forEach((button) => {
+      if (button.dataset.bound === 'true') return;
+      button.dataset.bound = 'true';
+      button.addEventListener('click', () => applyStyle(button.dataset.setStyle, true));
+    });
+  }
+
   bindHeader();
-  document.addEventListener('astro:page-load', bindHeader);
+  bindStyleSwitch();
+  if (!window.__splitkareHeaderBound) {
+    window.__splitkareHeaderBound = true;
+    document.addEventListener('astro:page-load', () => {
+      bindHeader();
+      bindStyleSwitch();
+    });
+  }
 </script>

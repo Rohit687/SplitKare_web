@@ -6,21 +6,21 @@ function drawReceipt(title, rows, total) {
   canvas.width = 512;
   canvas.height = 720;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fffdf8';
+  ctx.fillStyle = '#f5faff';
   ctx.fillRect(0, 0, 512, 720);
-  ctx.fillStyle = '#171614';
-  ctx.font = '700 42px Manrope, sans-serif';
+  ctx.fillStyle = '#0c1b33';
+  ctx.font = '800 42px Nunito, sans-serif';
   ctx.fillText(title, 36, 70);
-  ctx.font = '500 28px Manrope, sans-serif';
-  ctx.fillStyle = '#6d665c';
+  ctx.font = '700 28px Nunito, sans-serif';
+  ctx.fillStyle = '#3d5570';
   ctx.fillText('Shared bill', 36, 112);
-  ctx.strokeStyle = 'rgba(23,22,20,0.15)';
+  ctx.strokeStyle = 'rgba(12,27,51,0.2)';
   ctx.beginPath();
   ctx.moveTo(36, 140);
   ctx.lineTo(476, 140);
   ctx.stroke();
-  ctx.fillStyle = '#171614';
-  ctx.font = '600 30px Manrope, sans-serif';
+  ctx.fillStyle = '#0c1b33';
+  ctx.font = '700 30px Nunito, sans-serif';
   rows.forEach((row, index) => {
     const y = 190 + index * 52;
     ctx.fillText(row[0], 36, y);
@@ -28,7 +28,7 @@ function drawReceipt(title, rows, total) {
     ctx.fillText(row[1], 476, y);
     ctx.textAlign = 'left';
   });
-  ctx.font = '800 36px Manrope, sans-serif';
+  ctx.font = '800 36px Nunito, sans-serif';
   ctx.fillText('Total', 36, 640);
   ctx.textAlign = 'right';
   ctx.fillText(total, 476, 640);
@@ -41,18 +41,18 @@ function drawCoin() {
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
   const gradient = ctx.createRadialGradient(90, 80, 16, 128, 128, 124);
-  gradient.addColorStop(0, '#f8e7b0');
-  gradient.addColorStop(0.5, '#d4a84b');
-  gradient.addColorStop(1, '#8a611c');
+  gradient.addColorStop(0, '#f4f8fc');
+  gradient.addColorStop(0.5, '#b7c6d8');
+  gradient.addColorStop(1, '#6d7f96');
   ctx.fillStyle = gradient;
   ctx.beginPath();
   ctx.arc(128, 128, 124, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(255,236,180,0.8)';
+  ctx.strokeStyle = 'rgba(232,240,248,0.85)';
   ctx.lineWidth = 12;
   ctx.stroke();
-  ctx.fillStyle = '#5c3d10';
-  ctx.font = '700 110px Fraunces, serif';
+  ctx.fillStyle = '#1b2c44';
+  ctx.font = '400 110px Shrikhand, cursive';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('₹', 128, 138);
@@ -65,16 +65,16 @@ function drawCard() {
   canvas.height = 400;
   const ctx = canvas.getContext('2d');
   const gradient = ctx.createLinearGradient(0, 0, 640, 400);
-  gradient.addColorStop(0, '#1af07a');
-  gradient.addColorStop(1, '#0b8f46');
+  gradient.addColorStop(0, '#5ee7e0');
+  gradient.addColorStop(1, '#7ad4ff');
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 640, 400);
-  ctx.fillStyle = 'rgba(23,22,20,0.82)';
+  ctx.fillStyle = 'rgba(12,27,51,0.82)';
   ctx.fillRect(48, 150, 78, 58);
-  ctx.fillStyle = '#171614';
-  ctx.font = '800 42px Manrope, sans-serif';
+  ctx.fillStyle = '#0c1b33';
+  ctx.font = '800 42px Nunito, sans-serif';
   ctx.fillText('SPLITKARE', 48, 80);
-  ctx.font = '700 28px Manrope, sans-serif';
+  ctx.font = '700 28px Nunito, sans-serif';
   ctx.fillText('UPI  ·  settled', 48, 340);
   return canvas;
 }
@@ -84,14 +84,14 @@ function drawScreen(progress) {
   canvas.width = 512;
   canvas.height = 1024;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#f7f3ea';
+  ctx.fillStyle = '#e7f2fb';
   ctx.fillRect(0, 0, 512, 1024);
-  ctx.fillStyle = '#171614';
-  ctx.font = '800 22px Manrope, sans-serif';
-  ctx.fillStyle = '#6d665c';
+  ctx.fillStyle = '#0c1b33';
+  ctx.font = '800 22px Nunito, sans-serif';
+  ctx.fillStyle = '#3d5570';
   ctx.fillText('GOA TRIP', 40, 90);
-  ctx.fillStyle = '#171614';
-  ctx.font = '600 52px Fraunces, serif';
+  ctx.fillStyle = '#0c1b33';
+  ctx.font = '400 48px Shrikhand, cursive';
   ctx.fillText(progress < 0.45 ? 'Bills incoming' : 'Split, quietly', 40, 156);
 
   const items = [
@@ -102,8 +102,8 @@ function drawScreen(progress) {
   items.forEach((item, index) => {
     const appear = Math.min(1, Math.max(0, (progress - index * 0.12) / 0.25));
     ctx.globalAlpha = 0.25 + appear * 0.75;
-    ctx.font = '600 28px Manrope, sans-serif';
-    ctx.fillStyle = '#171614';
+    ctx.font = '700 28px Nunito, sans-serif';
+    ctx.fillStyle = '#0c1b33';
     ctx.fillText(item[0], 40, 230 + index * 58);
     ctx.textAlign = 'right';
     ctx.fillText(item[1], 472, 230 + index * 58);
@@ -113,19 +113,19 @@ function drawScreen(progress) {
 
   const people = [
     ['Aisha', 'gets ₹6,320', '#0d7a3d'],
-    ['Rohan', 'owes ₹2,140', '#c2410c'],
-    ['Meera', 'owes ₹2,140', '#c2410c'],
-    ['Dev', 'owes ₹2,040', '#c2410c'],
+    ['Rohan', 'owes ₹2,140', '#d62828'],
+    ['Meera', 'owes ₹2,140', '#d62828'],
+    ['Dev', 'owes ₹2,040', '#d62828'],
   ];
   people.forEach((person, index) => {
     const appear = Math.min(1, Math.max(0, (progress - 0.42 - index * 0.08) / 0.2));
     const y = 470 + index * 100;
     ctx.globalAlpha = appear;
-    ctx.fillStyle = '#efe8da';
+    ctx.fillStyle = '#c3e0f4';
     roundRect(ctx, 32, y, 448, 84, 22);
     ctx.fill();
-    ctx.fillStyle = '#171614';
-    ctx.font = '700 30px Manrope, sans-serif';
+    ctx.fillStyle = '#0c1b33';
+    ctx.font = '800 30px Nunito, sans-serif';
     ctx.fillText(person[0], 56, y + 52);
     ctx.fillStyle = person[2];
     ctx.textAlign = 'right';
@@ -180,11 +180,11 @@ export default function HeroStage() {
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.NoToneMapping;
 
-      scene.add(new THREE.HemisphereLight(0xfff6e8, 0xb7c4b0, 1.15));
+      scene.add(new THREE.HemisphereLight(0xe7f2fb, 0x9bb4c8, 1.15));
       const key = new THREE.DirectionalLight(0xffffff, 1.35);
       key.position.set(2.4, 3.2, 4);
       scene.add(key);
-      const fill = new THREE.DirectionalLight(0x1af07a, 0.28);
+      const fill = new THREE.DirectionalLight(0x5ee7e0, 0.28);
       fill.position.set(-3, -1, 2);
       scene.add(fill);
 
@@ -245,7 +245,7 @@ export default function HeroStage() {
       const coinTex = new THREE.CanvasTexture(drawCoin());
       coinTex.colorSpace = THREE.SRGBColorSpace;
       const coinMat = [
-        new THREE.MeshStandardMaterial({ color: 0xc8963a, metalness: 0.85, roughness: 0.28 }),
+        new THREE.MeshStandardMaterial({ color: 0xb7c6d8, metalness: 0.85, roughness: 0.28 }),
         new THREE.MeshStandardMaterial({ map: coinTex, metalness: 0.55, roughness: 0.32 }),
         new THREE.MeshStandardMaterial({ map: coinTex, metalness: 0.55, roughness: 0.32 }),
       ];
