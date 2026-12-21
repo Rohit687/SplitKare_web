@@ -5,18 +5,15 @@ import MotionRoot from '../components/MotionRoot.jsx';
 import SeoJsonLd from '../components/SeoJsonLd.astro';
 import { site } from '../data/site';
 import { ClientRouter } from 'astro:transitions';
-import frauncesNormal from '@fontsource/fraunces/files/fraunces-latin-500-normal.woff2?url';
-import frauncesItalic from '@fontsource/fraunces/files/fraunces-latin-500-italic.woff2?url';
-import manrope from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
-import '@fontsource/fraunces/500.css';
+import shrikhand from '@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2?url';
+import nunito from '@fontsource/nunito/files/nunito-latin-500-normal.woff2?url';
+import '@fontsource/shrikhand/400.css';
+import '@fontsource/nunito/500.css';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/800.css';
 import '@fontsource/fraunces/600.css';
-import '@fontsource/fraunces/500-italic.css';
-import '@fontsource/fraunces/600-italic.css';
-import '@fontsource/manrope/400.css';
 import '@fontsource/manrope/500.css';
-import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/700.css';
-import '@fontsource/manrope/800.css';
 import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 
@@ -33,12 +30,41 @@ const ogImage = new URL('/images/icon-128.png', site.url).toString();
 ---
 
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" data-style="funky">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3eee4" />
+    <meta name="theme-color" content="#1a2d6b" />
+    <script is:inline>
+      (function () {
+        var KEY = 'splitkare-style';
+        function readSavedStyle() {
+          try {
+            var saved = localStorage.getItem(KEY);
+            if (saved === 'standard' || saved === 'funky') return saved;
+          } catch (e) {}
+          return 'funky';
+        }
+        function applySavedStyle(doc) {
+          var next = readSavedStyle();
+          var root = (doc || document).documentElement;
+          root.setAttribute('data-style', next);
+          var theme = (doc || document).querySelector('meta[name="theme-color"]');
+          if (theme) theme.setAttribute('content', next === 'standard' ? '#f6f4ef' : '#1a2d6b');
+        }
+        applySavedStyle(document);
+        if (!window.__splitkareStylePersist) {
+          window.__splitkareStylePersist = true;
+          document.addEventListener('astro:before-swap', function (event) {
+            if (event.newDocument) applySavedStyle(event.newDocument);
+          });
+          document.addEventListener('astro:after-swap', function () {
+            applySavedStyle(document);
+          });
+        }
+      })();
+    </script>
     <meta name="color-scheme" content="light" />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
@@ -50,9 +76,8 @@ const ogImage = new URL('/images/icon-128.png', site.url).toString();
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <link rel="preload" href={frauncesNormal} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={frauncesItalic} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={shrikhand} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nunito} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/png" href="/favicon-64.png" />
     <link rel="apple-touch-icon" href="/images/icon-128.png" />
     <title>{pageTitle}</title>

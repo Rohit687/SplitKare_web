@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 const previews = {
   splits: (
     <>
-      <p className="kicker" style={{ color: 'rgba(243,238,228,0.6)' }}>Dinner · ₹4,280</p>
-      <h3 style={{ color: '#f3eee4' }}>Who had what</h3>
+      <p className="kicker">Dinner · ₹4,280</p>
+      <h3 style={{ color: 'var(--paper)' }}>Who had what</h3>
       <div className="mini-row"><span>Equal, 4 people</span><strong>₹1,070</strong></div>
       <div className="mini-row"><span>Meera, 2 shares</span><strong>₹1,712</strong></div>
       <div className="preview-bar"><span style={{ width: '68%' }} /></div>
@@ -12,8 +12,8 @@ const previews = {
   ),
   groups: (
     <>
-      <p className="kicker" style={{ color: 'rgba(243,238,228,0.6)' }}>Your groups</p>
-      <h3 style={{ color: '#f3eee4' }}>Three ledgers</h3>
+      <p className="kicker">Your groups</p>
+      <h3 style={{ color: 'var(--paper)' }}>Three ledgers</h3>
       <div className="mini-row"><span>Flat 4B</span><strong>₹12,400</strong></div>
       <div className="mini-row"><span>Goa, March</span><strong>₹25,280</strong></div>
       <div className="mini-row"><span>Friday lunch</span><strong>₹1,680</strong></div>
@@ -21,8 +21,8 @@ const previews = {
   ),
   recurring: (
     <>
-      <p className="kicker" style={{ color: 'rgba(243,238,228,0.6)' }}>Repeats monthly</p>
-      <h3 style={{ color: '#f3eee4' }}>1st of the month</h3>
+      <p className="kicker">Repeats monthly</p>
+      <h3 style={{ color: 'var(--paper)' }}>1st of the month</h3>
       <div className="mini-row"><span>Rent</span><strong>₹36,000</strong></div>
       <div className="mini-row"><span>Wi-Fi</span><strong>₹999</strong></div>
       <div className="mini-row"><span>Maid</span><strong>₹4,500</strong></div>
@@ -30,8 +30,8 @@ const previews = {
   ),
   receipts: (
     <>
-      <p className="kicker" style={{ color: 'rgba(243,238,228,0.6)' }}>Attached</p>
-      <h3 style={{ color: '#f3eee4' }}>Beach shack</h3>
+      <p className="kicker">Attached</p>
+      <h3 style={{ color: 'var(--paper)' }}>Beach shack</h3>
       <div className="mini-row"><span>Receipt photo</span><strong>saved</strong></div>
       <div className="mini-row"><span>Note</span><strong>Dev skipped prawns</strong></div>
       <div className="mini-row"><span>Category</span><strong>Food</strong></div>
@@ -39,8 +39,8 @@ const previews = {
   ),
   balances: (
     <>
-      <p className="kicker" style={{ color: 'rgba(243,238,228,0.6)' }}>Running total</p>
-      <h3 style={{ color: '#f3eee4' }}>You are owed</h3>
+      <p className="kicker">Running total</p>
+      <h3 style={{ color: 'var(--paper)' }}>You are owed</h3>
       <div className="mini-row"><span>Rohan</span><strong className="amount-pos">₹2,140</strong></div>
       <div className="mini-row"><span>Meera</span><strong className="amount-pos">₹860</strong></div>
       <div className="mini-row"><span>Group</span><strong>₹3,000</strong></div>
@@ -48,8 +48,8 @@ const previews = {
   ),
   settlements: (
     <>
-      <p className="kicker" style={{ color: 'rgba(243,238,228,0.6)' }}>UPI recorded</p>
-      <h3 style={{ color: '#f3eee4' }}>Back to zero</h3>
+      <p className="kicker">UPI recorded</p>
+      <h3 style={{ color: 'var(--paper)' }}>Back to zero</h3>
       <div className="mini-row"><span>Rohan paid you</span><strong className="amount-pos">₹2,140</strong></div>
       <div className="mini-row"><span>Balance</span><strong>₹0</strong></div>
       <div className="preview-bar"><span style={{ width: '100%' }} /></div>

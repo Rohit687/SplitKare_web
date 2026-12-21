@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { formatINR } from '../../lib/format';
 
-const palette = ['#1af07a', '#f3c56b', '#f0b7a4', '#c9d4ff', '#d7c4f0', '#b7e3d4'];
+const palette = ['#5ee7e0', '#c4b8ff', '#2f6bff', '#7ad4ff', '#7ecff3', '#9bb4ff'];
 
 function splitAmount(total, friends, mode) {
   if (!friends.length) return [];
@@ -112,7 +112,7 @@ export default function BillSplitter() {
       </div>
 
       <div className="split-result">
-        <p className="kicker" style={{ color: 'rgba(243,238,228,0.62)' }}>{payer?.name || 'Someone'} paid {formatINR(Number(amount) || 0)}</p>
+        <p className="kicker">{payer?.name || 'Someone'} paid {formatINR(Number(amount) || 0)}</p>
         <h3>{settled ? 'All square.' : 'Here is the fair split.'}</h3>
         {splits.map((friend) => (
           <div className="split-person" key={friend.id}>
@@ -125,7 +125,7 @@ export default function BillSplitter() {
                   <button type="button" onClick={() => bump(friend.id, 1)} aria-label={`Increase ${friend.name} shares`}>+</button>
                 </div>
               ) : (
-                <small style={{ color: 'rgba(243,238,228,0.6)' }}>equal share</small>
+                <small className="muted">equal share</small>
               )}
             </div>
             <strong>{settled ? formatINR(0) : formatINR(friend.share)}</strong>
