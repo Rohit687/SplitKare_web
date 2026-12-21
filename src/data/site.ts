@@ -1,10 +1,11 @@
 export const site = {
   name: 'Splitkare',
-  tagline: 'Split expenses. Keep the friendship.',
+  tagline: 'For Friends, Jo Bolte Hai "Ghar Jaake Karta Hun"',
   description:
     'Splitkare helps friends, roommates, couples, and travel groups track shared expenses, split bills fairly, and settle up without the awkward math.',
   email: 'hello@splitkare.app',
   currency: '₹',
+  url: 'https://splitkare.com',
 };
 
 export const navLinks = [
@@ -49,6 +50,45 @@ export const features = [
   {
     title: 'Notifications',
     text: 'Stay aware when a new expense, settlement, or group change needs your attention.',
+  },
+];
+
+export const homeFeatures = [
+  {
+    id: 'splits',
+    kicker: 'Equal and unequal',
+    title: 'Fair is not always the same number.',
+    text: 'Split equally for the cab. Switch to shares when one room is bigger, or exact amounts when someone only had a coffee.',
+  },
+  {
+    id: 'groups',
+    kicker: 'Group expenses',
+    title: 'One group. Every shared rupee.',
+    text: 'Flats, trips, office lunches, and house parties each get a ledger. Nobody has to keep a private spreadsheet on the side.',
+  },
+  {
+    id: 'recurring',
+    kicker: 'Recurring bills',
+    title: 'Rent should not need a reminder in the group chat.',
+    text: 'Set rent, Wi-Fi, maid, and subscriptions to repeat. The bill shows up. The argument does not.',
+  },
+  {
+    id: 'receipts',
+    kicker: 'Receipt attachments',
+    title: 'The photo ends the debate.',
+    text: 'Attach the receipt, add a note, and pick a category. Month-end questions get a picture, not a shrug.',
+  },
+  {
+    id: 'balances',
+    kicker: 'Balance tracking',
+    title: 'Who owes whom, without the mental math.',
+    text: 'Balances update as expenses land. Open a friend or a group and see the running total in rupees.',
+  },
+  {
+    id: 'settlements',
+    kicker: 'Settlements',
+    title: 'Record the UPI. Watch it go to zero.',
+    text: 'Cash, UPI, or bank transfer. A settlement clears the balance. It is not logged as another expense.',
   },
 ];
 

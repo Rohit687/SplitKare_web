@@ -13,19 +13,19 @@ const steps = [
 <BaseLayout title="How it works" description="Learn the five steps Splitkare uses to track shared expenses and settle balances.">
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">How it works</span>
-      <h1>Five steps from a shared bill to a zero balance.</h1>
+      <p class="kicker">How it works</p>
+      <h1>From a shared bill to a zero balance.</h1>
       <p class="lead">The habit is simple: log it when it happens, agree the split once, and settle on a fixed day.</p>
     </div>
   </section>
-  <section class="section">
-    <div class="container steps">
+  <section class="section how-page">
+    <div class="container how-rail">
       {steps.map((step, index) => (
-        <article class="card step">
-          <div class="step-num">{index + 1}</div>
+        <article class="how-step">
+          <b>{String(index + 1).padStart(2, '0')}</b>
           <div>
-            <h3>{step.title}</h3>
-            <p class="muted">{step.text}</p>
+            <h2>{step.title}</h2>
+            <p class="lead">{step.text}</p>
           </div>
         </article>
       ))}

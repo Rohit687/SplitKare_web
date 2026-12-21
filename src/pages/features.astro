@@ -6,17 +6,18 @@ import { features } from '../data/site';
 <BaseLayout title="Features" description="See how Splitkare tracks friends, groups, splits, receipts, recurring bills, and settlements.">
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Features</span>
+      <p class="kicker">Features</p>
       <h1>Everything a shared ledger needs.</h1>
       <p class="lead">Splitkare is built around the daily work of group money: add people, log expenses, split fairly, and settle up.</p>
     </div>
   </section>
   <section class="section">
-    <div class="container card-grid">
-      {features.map((feature) => (
-        <article class="card">
-          <h3>{feature.title}</h3>
-          <p class="muted">{feature.text}</p>
+    <div class="container feature-page-list">
+      {features.map((feature, index) => (
+        <article class="feature-page-item">
+          <b>{String(index + 1).padStart(2, '0')}</b>
+          <h2>{feature.title}</h2>
+          <p class="lead">{feature.text}</p>
         </article>
       ))}
     </div>

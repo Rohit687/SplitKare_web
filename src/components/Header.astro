@@ -1,0 +1,69 @@
+---
+const { currentPath = '/' } = Astro.props;
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/features', label: 'Features' },
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/contact', label: 'Contact' },
+];
+
+function isActive(href) {
+  return currentPath === href || (href !== '/' && currentPath.startsWith(href));
+}
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Splitkare home">
+      <img src="/images/icon-72.png" alt="" width="36" height="36" />
+      <span class="brand-mark">Split<span>kare</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      Menu
+    </button>
+    <nav id="site-nav" class="nav-links" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href} class={isActive(link.href) ? 'active' : undefined}>{link.label}</a>
+      ))}
+      <a class="btn btn-primary" href="/download" data-magnetic>
+        <span>Download</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function bindHeader() {
+    const header = document.querySelector('.site-header');
+    const button = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#site-nav');
+    if (!header || !button || !nav || button.dataset.bound === 'true') return;
+    button.dataset.bound = 'true';
+
+    button.addEventListener('click', () => {
+      const open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open);
+      header.classList.toggle('is-open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close' : 'Menu');
+      button.textContent = open ? 'Close' : 'Menu';
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        header.classList.remove('is-open');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Menu');
+        button.textContent = 'Menu';
+      });
+    });
+  }
+
+  bindHeader();
+  document.addEventListener('astro:page-load', bindHeader);
+</script>

@@ -4,6 +4,6 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://splitkare.vercel.app',
+  site: 'https://splitkare.com',
   integrations: [react(), sitemap()],
 });

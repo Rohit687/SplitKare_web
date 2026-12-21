@@ -5,9 +5,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="Page not found">
   <section class="page-hero">
     <div class="container">
+      <p class="kicker">404</p>
       <h1>That page is not in the ledger.</h1>
       <p class="lead">The link may be old, or the page may have moved.</p>
-      <a class="btn btn-primary" href="/">Back home</a>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/"><span>Back home</span></a>
+      </div>
     </div>
   </section>
 </BaseLayout>

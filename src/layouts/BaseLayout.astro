@@ -1,38 +1,72 @@
 ---
-import Header from '../components/Header.jsx';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MotionRoot from '../components/MotionRoot.jsx';
+import SeoJsonLd from '../components/SeoJsonLd.astro';
 import { site } from '../data/site';
+import { ClientRouter } from 'astro:transitions';
+import frauncesNormal from '@fontsource/fraunces/files/fraunces-latin-500-normal.woff2?url';
+import frauncesItalic from '@fontsource/fraunces/files/fraunces-latin-500-italic.woff2?url';
+import manrope from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
+import '@fontsource/fraunces/500.css';
+import '@fontsource/fraunces/600.css';
+import '@fontsource/fraunces/500-italic.css';
+import '@fontsource/fraunces/600-italic.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/500.css';
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/700.css';
+import '@fontsource/manrope/800.css';
+import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
+  schema?: 'home' | 'faq' | 'page';
 }
 
-const { title = site.name, description = site.description } = Astro.props;
+const { title = site.name, description = site.description, schema = 'page' } = Astro.props;
 const pageTitle = title === site.name ? `${site.name} · ${site.tagline}` : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ogImage = new URL('/images/icon-128.png', site.url).toString();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#f3eee4" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="preload" href={frauncesNormal} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesItalic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/images/icon-128.png" />
     <title>{pageTitle}</title>
+    <ClientRouter />
+    <SeoJsonLd type={schema} title={pageTitle} description={description} path={Astro.url.pathname} />
   </head>
   <body>
-    <Header client:load currentPath={Astro.url.pathname} />
-    <main>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+    <Header currentPath={Astro.url.pathname} />
+    <main id="content">
       <slot />
     </main>
     <Footer />
+    <MotionRoot client:idle />
   </body>
 </html>

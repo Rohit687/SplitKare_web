@@ -51,8 +51,8 @@ export default function ContactForm() {
         Message
         <textarea className="field" name="message" rows="5" value={form.message} onChange={update} required />
       </label>
-      <button className="btn btn-primary" type="submit" style={{ marginTop: 16 }}>
-        Send message
+      <button className="btn btn-primary" type="submit" data-magnetic style={{ marginTop: 8 }}>
+        <span>Send message</span>
       </button>
     </form>
   );

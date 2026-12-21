@@ -1,86 +1,223 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { features, site } from '../data/site';
+import HeroStage from '../components/home/HeroStage.jsx';
+import BillSplitter from '../components/home/BillSplitter.jsx';
+import FeatureStory from '../components/home/FeatureStory.jsx';
+import Scenarios from '../components/home/Scenarios.jsx';
+import SettleDemo from '../components/home/SettleDemo.jsx';
+import ScrollFx from '../components/home/ScrollFx.jsx';
+import FaqList from '../components/FaqList.jsx';
+import { faqs, homeFeatures, site } from '../data/site';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+const marquee = ['Goa villas', 'Monthly rent', 'Office lunch', 'Wi-Fi', 'House parties', 'Scooters', 'Groceries', 'UPI settle-ups'];
 ---
 
-<BaseLayout>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Shared expenses, kept fair</span>
-        <h1>Split bills with friends without the spreadsheet.</h1>
-        <p class="lead">{site.description}</p>
+<BaseLayout schema="home" description={site.description}>
+  <section class="home-hero" data-hero>
+    <div class="hero-sticky">
+      <div class="hero-copy">
+        <p class="kicker">Shared expenses, kept human</p>
+        <h1>For Friends, Jo Bolte Hai<br>"Ghar Jaake Karta Hun"</h1>
+        <p class="lead">From Goa trips to monthly rent, keep track of every rupee without awkward conversations.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/download">Get Splitkare</a>
-          <a class="btn btn-secondary" href="/how-it-works">See how it works</a>
+          <a class="btn btn-primary" href="/download" data-magnetic><span>Download Splitkare</span></a>
+          <a class="btn btn-secondary" href="/how-it-works" data-magnetic><span>See how it works</span></a>
+        </div>
+        <p class="hero-hint">Scroll. The bills find their way in.</p>
+      </div>
+      <HeroStage client:idle />
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...marquee, ...marquee].map((item) => <span>{item}</span>)}
+    </div>
+  </div>
+
+  <section class="story story-dark" id="chaos">
+    <div class="story-head reveal">
+      <div class="story-index">01</div>
+      <div>
+        <p class="kicker">The chaos</p>
+        <h2>Seven people. One bill. Twelve opinions.</h2>
+        <p class="lead">Restaurant receipts, unread messages, and a calculator that never quite agrees. This is how friendships get a little weird.</p>
+      </div>
+    </div>
+    <div class="chaos-stage" data-chaos-stage>
+      <article class="chaos-item receipt" data-chaos style="left: 4%; top: 8%; transform: rotate(-11deg);">
+        <strong>Beach shack</strong>
+        Prawns ₹980<br />Thali x2 ₹640<br />Who had the soda?<br /><b>Total ₹4,280</b>
+      </article>
+      <article class="chaos-item receipt" data-chaos style="left: 28%; top: 34%; transform: rotate(8deg);">
+        <strong>Villa invoice</strong>
+        3 nights ₹16,800<br />Deposit ₹1,800<br /><b>Total ₹18,600</b>
+      </article>
+      <p class="chaos-item chat-bubble" data-chaos style="right: 8%; top: 10%;">guys who paid the scooters??</p>
+      <p class="chaos-item chat-bubble me" data-chaos style="right: 18%; top: 28%;">i’ll upi later, promise</p>
+      <p class="chaos-item chat-bubble" data-chaos style="left: 8%; bottom: 12%;">did we split the tip or nah</p>
+      <p class="chaos-item scribble" data-chaos style="right: 12%; bottom: 18%;">4280 ÷ 5 = 856?? + tip??</p>
+      <div class="chaos-item coin" data-chaos style="left: 52%; top: 12%;">₹</div>
+      <div class="chaos-item pay-card" data-chaos style="right: 6%; bottom: 8%; transform: rotate(7deg);">
+        <span>SPLITKARE</span>
+        <small>still not opened</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="solution">
+    <div class="story-head reveal">
+      <div class="story-index">02</div>
+      <div>
+        <p class="kicker">The solution</p>
+        <h2>Everything lands in one ledger.</h2>
+        <p class="lead">The receipts stop floating around. Splitkare sorts who paid, who owes, and what the group actually spent.</p>
+      </div>
+    </div>
+    <div class="solution-stage" data-solution-stage>
+      <div class="organize-cloud">
+        <article class="chaos-item receipt" data-organize style="left: 0; top: 20px;">
+          <strong>Beach shack</strong>
+          Logged · Food<br />Meera paid ₹4,280
+        </article>
+        <article class="chaos-item receipt" data-organize style="left: 180px; top: 140px;">
+          <strong>Villa stay</strong>
+          Logged · Stay<br />Aisha paid ₹18,600
+        </article>
+        <article class="chaos-item receipt" data-organize style="left: 40px; top: 280px;">
+          <strong>Scooters</strong>
+          Logged · Travel<br />Rohan paid ₹2,400
+        </article>
+        <p class="muted" data-count="25280" data-prefix="₹" style="position:absolute; left: 210px; bottom: 24px; font-family: var(--display); font-size: 2.4rem; color: var(--ink);">₹0</p>
+      </div>
+      <div class="ledger-phone">
+        <div class="css-phone-screen mini-app">
+          <div class="mini-app-kicker">Goa trip</div>
+          <h3>Sorted</h3>
+          <div class="mini-row"><span>Aisha</span><strong class="amount-pos">gets ₹6,320</strong></div>
+          <div class="mini-row"><span>Rohan</span><strong class="amount-neg">₹2,140</strong></div>
+          <div class="mini-row"><span>Meera</span><strong class="amount-neg">₹2,140</strong></div>
+          <div class="mini-row"><span>Dev</span><strong class="amount-neg">₹2,040</strong></div>
+          <div class="mini-row"><span>Status</span><strong>ready to settle</strong></div>
         </div>
       </div>
-      <div class="phone-card">
-        <p class="muted">Goa trip · live balances</p>
-        <div class="balance-row"><span>Aisha paid the villa</span><strong class="amount-pos">gets ₹4,200</strong></div>
-        <div class="balance-row"><span>Rohit owes for dinner</span><strong class="amount-neg">₹860</strong></div>
-        <div class="balance-row"><span>Meera settled on UPI</span><strong>cleared</strong></div>
-        <div class="balance-row"><span>Group total</span><strong>₹18,640</strong></div>
-      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <h2>Built for the groups you actually share money with</h2>
-      <p class="lead">Rent flats, weekend trips, office lunches, birthdays, and household bills all live in one ledger.</p>
-      <div class="card-grid" style="margin-top: 24px;">
-        {features.slice(0, 6).map((feature) => (
-          <article class="card">
-            <h3>{feature.title}</h3>
-            <p class="muted">{feature.text}</p>
-          </article>
-        ))}
-      </div>
-    </div>
+  <section class="story" id="splitter">
+    <BillSplitter client:visible />
   </section>
 
-  <section class="section">
-    <div class="container split-grid">
+  <section class="story" id="features">
+    <div class="story-head reveal">
+      <div class="story-index">04</div>
       <div>
-        <h2>Fair splits, then a clean settle-up</h2>
-        <p class="muted">Log the expense when it happens. Choose equal, exact, percent, or shares. Record the UPI or cash payment when someone pays you back.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/features">Explore features</a>
+        <p class="kicker">Features</p>
+        <h2>The unglamorous magic.</h2>
+        <p class="lead">Equal or uneven. One-off or monthly. Photographed or remembered. The balance stays honest either way.</p>
+      </div>
+    </div>
+    <FeatureStory client:visible features={homeFeatures} />
+  </section>
+
+  <section class="story" id="scenarios">
+    <div class="story-head reveal">
+      <div class="story-index">05</div>
+      <div>
+        <p class="kicker">Real-life scenarios</p>
+        <h2>Same app. Different kind of mess.</h2>
+        <p class="lead">Pick a scene. Open the ledger. Settle it, just to feel how quiet the group chat gets.</p>
+      </div>
+    </div>
+    <Scenarios client:visible />
+  </section>
+
+  <section class="story" id="how">
+    <div class="story-head reveal">
+      <div class="story-index">06</div>
+      <div>
+        <p class="kicker">How it works</p>
+        <h2>Three moves. Then you’re even.</h2>
+      </div>
+    </div>
+    <div class="how-rail">
+      <article class="how-step reveal">
+        <b>01</b>
+        <div>
+          <h3>Create a group</h3>
+          <p class="muted">A flat, a trip, a couple, a lunch table. Add the people who share the cost.</p>
+        </div>
+        <a class="btn btn-secondary" href="/how-it-works"><span>See the flow</span></a>
+      </article>
+      <article class="how-step reveal">
+        <b>02</b>
+        <div>
+          <h3>Add expenses</h3>
+          <p class="muted">Amount, who paid, how to split, and a receipt if the table wants proof.</p>
+        </div>
+      </article>
+      <article class="how-step reveal">
+        <b>03</b>
+        <div>
+          <h3>Settle up</h3>
+          <p class="muted">Record cash, UPI, or a transfer. The balance returns to zero without becoming a new expense.</p>
+        </div>
+      </article>
+    </div>
+    <SettleDemo client:visible />
+  </section>
+
+  <section class="story" id="faq">
+    <div class="story-head reveal">
+      <div class="story-index">07</div>
+      <div>
+        <p class="kicker">FAQ</p>
+        <h2>Before you ask the group chat.</h2>
+      </div>
+    </div>
+    <div class="container">
+      <FaqList client:visible items={faqs} />
+    </div>
+  </section>
+
+  <section class="journal-strip">
+    <div class="container">
+      <div class="story-head reveal" style="width: 100%; margin-bottom: 28px;">
+        <div class="story-index">Jr</div>
+        <div>
+          <p class="kicker">Journal</p>
+          <h2>Guides for real shared money.</h2>
+          <p class="lead">Fifty practical articles on rent, trips, couples, UPI settlements, and recurring bills.</p>
         </div>
       </div>
-      <div class="card">
-        <div class="stat-row"><span>Equal split</span><strong>Rent, Wi-Fi, maid</strong></div>
-        <div class="stat-row"><span>Shares</span><strong>Bigger room pays more</strong></div>
-        <div class="stat-row"><span>Exact amounts</span><strong>Itemized dinners</strong></div>
-        <div class="stat-row"><span>Percent</span><strong>Income-based homes</strong></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <h2>Guides for real shared-money questions</h2>
-      <p class="lead">Fifty practical articles on roommates, trips, couples, UPI settlements, and recurring bills.</p>
-      <div class="blog-grid" style="margin-top: 24px;">
+      <div class="blog-grid">
         {posts.map((post) => (
-          <a class="blog-card" href={`/blog/${post.id}`}>
+          <a class="blog-card reveal" href={`/blog/${post.id}`}>
             <span class="chip">{post.data.category}</span>
             <h3>{post.data.title}</h3>
             <p class="muted">{post.data.description}</p>
           </a>
         ))}
       </div>
-      <div class="cta-band">
-        <h2>Start the group before the next bill arrives.</h2>
-        <p>Create a flat, trip, or friends group, add the first expense, and keep every balance visible.</p>
-        <a class="btn btn-secondary" href="/download">Download Splitkare</a>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container reveal">
+      <p class="kicker">08 · Final CTA</p>
+      <h2>Good friends. Clear balances.</h2>
+      <p class="lead">Start the group before the next bill arrives. Splitkare keeps the rupees straight so the friendship can stay easy.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/download" data-magnetic><span>Download Splitkare</span></a>
+        <a class="btn btn-secondary" href="/blog" data-magnetic><span>Read the guides</span></a>
       </div>
     </div>
   </section>
+
+  <ScrollFx client:idle />
 </BaseLayout>
