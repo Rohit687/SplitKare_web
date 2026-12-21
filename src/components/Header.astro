@@ -32,8 +32,8 @@ function isActive(href) {
     </nav>
     <div class="header-tools">
       <div class="style-switch" role="group" aria-label="Design style">
-        <button type="button" data-set-style="funky" aria-pressed="true">Funky</button>
-        <button type="button" data-set-style="standard" aria-pressed="false">Standard</button>
+        <button type="button" data-set-style="funky" aria-pressed="false">Funky</button>
+        <button type="button" data-set-style="standard" aria-pressed="true">Standard</button>
       </div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
         Menu
@@ -77,11 +77,11 @@ function isActive(href) {
       const saved = localStorage.getItem(STYLE_KEY);
       if (saved === 'standard' || saved === 'funky') return saved;
     } catch {}
-    return document.documentElement.dataset.style === 'standard' ? 'standard' : 'funky';
+    return document.documentElement.dataset.style === 'funky' ? 'funky' : 'standard';
   }
 
   function applyStyle(style, persist = false) {
-    const next = style === 'standard' ? 'standard' : 'funky';
+    const next = style === 'funky' ? 'funky' : 'standard';
     document.documentElement.dataset.style = next;
     if (persist) {
       try {

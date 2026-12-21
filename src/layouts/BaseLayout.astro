@@ -30,12 +30,12 @@ const ogImage = new URL('/images/icon-128.png', site.url).toString();
 ---
 
 <!doctype html>
-<html lang="en-IN" data-style="funky">
+<html lang="en-IN" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#1a2d6b" />
+    <meta name="theme-color" content="#f6f4ef" />
     <script is:inline>
       (function () {
         var KEY = 'splitkare-style';
@@ -44,7 +44,7 @@ const ogImage = new URL('/images/icon-128.png', site.url).toString();
             var saved = localStorage.getItem(KEY);
             if (saved === 'standard' || saved === 'funky') return saved;
           } catch (e) {}
-          return 'funky';
+          return 'standard';
         }
         function applySavedStyle(doc) {
           var next = readSavedStyle();
